@@ -1,0 +1,77 @@
+Регистрация curl.exe -X POST "http://127.0.0.1:8000/api/auth/register/" -H "Content-Type: application/json" -d '{"username": "new_user_2", "password": "securepassword123", "email": "user10@example.com"}'
+и получение токена:
+curl -X 'POST' `
+  'http://127.0.0.1:8000/api/auth/token/' `
+  -H 'Content-Type: application/json' `
+  -d '{
+    "username": "new_user_2",
+    "password": "securepassword123",
+    "email": "user1@example.com"
+  }'
+  
+Авторизация и созадние обьявления с данными регистрации вставить токен с ответа:
+curl -X 'POST' `
+  'http://127.0.0.1:8000/api/listings/' `
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3NTQxMDAzLCJpYXQiOjE3Njc0NTQ2MDMsImp0aSI6ImU1NjMwYjdkM2M5YzQyYWRiYWFiODY2ZjhkOWU1OTVkIiwidXNlcl9pZCI6IjMifQ.K1bVVw9DTYpAA2XJhQq-zv_b6UpdQJlAAfokBY7HCoI' `
+  -H 'Content-Type: application/json' `
+  -d '{
+    "title": "Уютная квартира в центре",
+    "description": "Прекрасный вид на город",
+    "city": "Алматы",
+    "price": "15000.00",
+    "rooms": 2,
+    "housing_type": "apartment"
+  }'
+
+Редактирование обьявления:
+curl -X PATCH "http://127.0.0.1:8000/api/listings/5/" `
+     -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3NTQxMDAzLCJpYXQiOjE3Njc0NTQ2MDMsImp0aSI6ImU1NjMwYjdkM2M5YzQyYWRiYWFiODY2ZjhkOWU1OTVkIiwidXNlcl9pZCI6IjMifQ.K1bVVw9DTYpAA2XJhQq-zv_b6UpdQJlAAfokBY7HCoI' `
+     -H "Content-Type: application/json" `
+     -d '{"price": "18000.00", "title": "2 версия Очень уютная квартира в центре"}'
+
+Удаление обьявления:
+curl -X DELETE "http://127.0.0.1:8000/api/listings/5/" `
+     -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3NTQxMDAzLCJpYXQiOjE3Njc0NTQ2MDMsImp0aSI6ImU1NjMwYjdkM2M5YzQyYWRiYWFiODY2ZjhkOWU1OTVkIiwidXNlcl9pZCI6IjMifQ.K1bVVw9DTYpAA2XJhQq-zv_b6UpdQJlAAfokBY7HCoI' `
+	 
+Добавление массовое объявлений:
+curl -X POST "http://127.0.0.1:8000/api/listings/" `
+     -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3NTQxMDAzLCJpYXQiOjE3Njc0NTQ2MDMsImp0aSI6ImU1NjMwYjdkM2M5YzQyYWRiYWFiODY2ZjhkOWU1OTVkIiwidXNlcl9pZCI6IjMifQ.K1bVVw9DTYpAA2XJhQq-zv_b6UpdQJlAAfokBY7HCoI' `
+     -H "Content-Type: application/json" `
+     -d '{
+       "title": "Loft in Berlin",
+       "description": "Modern loft with a great view near Alexanderplatz. Perfect for travelers.",
+       "city": "Berlin",
+       "price": "120.00",
+       "rooms": 2,
+       "housing_type": "apartment"
+     }'
+	 
+	 curl -X POST "http://127.0.0.1:8000/api/listings/" `
+     -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3NTQxMDAzLCJpYXQiOjE3Njc0NTQ2MDMsImp0aSI6ImU1NjMwYjdkM2M5YzQyYWRiYWFiODY2ZjhkOWU1OTVkIiwidXNlcl9pZCI6IjMifQ.K1bVVw9DTYpAA2XJhQq-zv_b6UpdQJlAAfokBY7HCoI' `
+     -H "Content-Type: application/json" `
+     -d '{
+       "title": "Munich House",
+       "description": "Quiet garden house in the suburbs of Munich. Very cozy.",
+       "city": "Munich",
+       "price": "250.00",
+       "rooms": 4,
+       "housing_type": "house"
+     }'
+	 curl -X POST "http://127.0.0.1:8000/api/listings/" `
+     -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3NTQxMDAzLCJpYXQiOjE3Njc0NTQ2MDMsImp0aSI6ImU1NjMwYjdkM2M5YzQyYWRiYWFiODY2ZjhkOWU1OTVkIiwidXNlcl9pZCI6IjMifQ.K1bVVw9DTYpAA2XJhQq-zv_b6UpdQJlAAfokBY7HCoI' `
+     -H "Content-Type: application/json" `
+     -d '{
+       "title": "Paris Studio",
+       "description": "Small studio in the heart of Paris.",
+       "city": "Paris",
+       "price": "90.00",
+       "rooms": 1,
+       "housing_type": "studio"
+     }'
+
+Проверка поиска по слову "garden" в описании:
+curl -X GET "http://127.0.0.1:8000/api/listings/?search=garden" -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3NTQxMDAzLCJpYXQiOjE3Njc0NTQ2MDMsImp0aSI6ImU1NjMwYjdkM2M5YzQyYWRiYWFiODY2ZjhkOWU1OTVkIiwidXNlcl9pZCI6IjMifQ.K1bVVw9DTYpAA2XJhQq-zv_b6UpdQJlAAfokBY7HCoI' `
+
+
+Проверка фильтрации по городу (Германия, Берлин):
+curl -X GET "http://127.0.0.1:8000/api/listings/?city=Berlin"   -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3NTQxMDAzLCJpYXQiOjE3Njc0NTQ2MDMsImp0aSI6ImU1NjMwYjdkM2M5YzQyYWRiYWFiODY2ZjhkOWU1OTVkIiwidXNlcl9pZCI6IjMifQ.K1bVVw9DTYpAA2XJhQq-zv_b6UpdQJlAAfokBY7HCoI' `

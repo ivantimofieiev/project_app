@@ -1,0 +1,136 @@
+Регистрация:
+
+curl.exe -X POST "http://127.0.0.1:8000/api/auth/register/" -H "Content-Type: application/json" -d '{"username": "new_user_2", "password": "securepassword123", "email": "user10@example.com"}'
+
+Аутенфикация и получе// 1. РЕГИСТРАЦИЯ И ПОЛУЧЕНИЕ ТОКЕНА (POST /api/auth/token/) 
+{
+  "username": "new_user_1",
+  "password": "securepassword123",
+  "email": "user1@example.com"
+}
+
+// 2. СОЗДАНИЕ ОБЪЯВЛЕНИЯ — АЛМАТЫ (POST /api/listings/) [cite: 1, 2]
+{
+  "title": "Уютная квартира в центре",
+  "description": "Прекрасный вид на город",
+  "city": "Алматы",
+  "price": "15000.00",
+  "rooms": 2,
+  "housing_type": "apartment"
+}
+
+// 3. СОЗДАНИЕ ОБЪЯВЛЕНИЯ — БЕРЛИН (POST /api/listings/) [cite: 3, 4]
+{
+  "title": "Loft in Berlin",
+  "description": "Modern loft with a great view near Alexanderplatz. Perfect for travelers.",
+  "city": "Berlin",
+  "price": "120.00",
+  "rooms": 2,
+  "housing_type": "apartment"
+}
+
+// 4. СОЗДАНИЕ ОБЪЯВЛЕНИЯ — МЮНХЕН (POST /api/listings/) [cite: 5]
+{
+  "title": "Munich House",
+  "description": "Quiet garden house in the suburbs of Munich. Very cozy.",
+  "city": "Munich",
+  "price": "250.00",
+  "rooms": 4,
+  "housing_type": "house"
+}
+
+// 5. СОЗДАНИЕ ОБЪЯВЛЕНИЯ — ПАРИЖ (POST /api/listings/) [cite: 6]
+{
+  "title": "Paris Studio",
+  "description": "Small studio in the heart of Paris.",
+  "city": "Paris",
+  "price": "90.00",
+  "rooms": 1,
+  "housing_type": "studio"
+}
+
+// 6. РЕДАКТИРОВАНИЕ ОБЪЯВЛЕНИЯ (PATCH /api/listings/1/) 
+{
+  "title": "2 версия Очень уютная квартира в центре",
+  "price": "18000.00"
+}
+
+// 7. ЗАПИСЬ ИСТОРИИ ПОИСКА (POST /api/search_history/record/)
+{
+  "keyword": "garden"
+}ние токена:
+curl -X 'POST' `
+  'http://127.0.0.1:8000/api/auth/token/' `
+  -H 'Content-Type: application/json' `
+  -d '{
+    "username": "new_user_2",
+    "password": "securepassword123",
+    "email": "user10@example.com"
+  }'
+  
+Авторизация и созадние обьявления с данными регистрации вставить токен с ответа:
+curl -X 'POST' `
+  'http://127.0.0.1:8000/api/listings/' `
+  -H 'Authorization: Bearer ххх' `
+  -H 'Content-Type: application/json' `
+  -d '{
+    "title": "Уютная квартира в центре",
+    "description": "Прекрасный вид на город",
+    "city": "Алматы",
+    "price": "15000.00",
+    "rooms": 2,
+    "housing_type": "apartment"
+  }'
+
+Редактирование обьявления:
+curl -X PATCH "http://127.0.0.1:8000/api/listings/1/" `
+     -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3MTk1NjUwLCJpYXQiOjE3NjcxMDkyNTAsImp0aSI6IjNmYmJjNDY2MzZiMjRiMWFhNjY5YzhlNDcyNzNlZjYyIiwidXNlcl9pZCI6IjEifQ.RxWYJgkkuykAuR4gNfs2xHyKt2LL7i0e9O0iHV0LFdM" `
+     -H "Content-Type: application/json" `
+     -d '{"price": "18000.00", "title": "2 версия Очень уютная квартира в центре"}'
+
+Удаление обьявления:
+curl -X DELETE "http://127.0.0.1:8000/api/listings/1/" `
+     -H "Authorization: Bearer ххх" `
+	 
+Добавление массовое объявлений:
+curl -X POST "http://127.0.0.1:8000/api/listings/" `
+     -H "Authorization: Bearer ххх" `
+     -H "Content-Type: application/json" `
+     -d '{
+       "title": "Loft in Berlin",
+       "description": "Modern loft with a great view near Alexanderplatz. Perfect for travelers.",
+       "city": "Berlin",
+       "price": "120.00",
+       "rooms": 2,
+       "housing_type": "apartment"
+     }'
+	 
+	 curl -X POST "http://127.0.0.1:8000/api/listings/" `
+     -H "Authorization: Bearer ххх" `
+     -H "Content-Type: application/json" `
+     -d '{
+       "title": "Munich House",
+       "description": "Quiet garden house in the suburbs of Munich. Very cozy.",
+       "city": "Munich",
+       "price": "250.00",
+       "rooms": 4,
+       "housing_type": "house"
+     }'
+	 curl -X POST "http://127.0.0.1:8000/api/listings/" `
+     -H "Authorization: Bearer ххх" `
+     -H "Content-Type: application/json" `
+     -d '{
+       "title": "Paris Studio",
+       "description": "Small studio in the heart of Paris.",
+       "city": "Paris",
+       "price": "90.00",
+       "rooms": 1,
+       "housing_type": "studio"
+     }'
+
+Проверка поиска по слову "garden" в описании:
+curl -X GET "http://127.0.0.1:8000/api/listings/?search=garden" 
+-H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3MTk1NjUwLCJpYXQiOjE3NjcxMDkyNTAsImp0aSI6IjNmYmJjNDY2MzZiMjRiMWFhNjY5YzhlNDcyNzNlZjYyIiwidXNlcl9pZCI6IjEifQ.RxWYJgkkuykAuR4gNfs2xHyKt2LL7i0e9O0iHV0LFdM"
+
+Проверка фильтрации по городу (Германия, Берлин):
+curl -X GET "http://127.0.0.1:8000/api/listings/?city=Berlin" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3MTk1NjUwLCJpYXQiOjE3NjcxMDkyNTAsImp0aSI6IjNmYmJjNDY2MzZiMjRiMWFhNjY5YzhlNDcyNzNlZjYyIiwidXNlcl9pZCI6IjEifQ.RxWYJgkkuykAuR4gNfs2xHyKt2LL7i0e9O0iHV0LFdM"
